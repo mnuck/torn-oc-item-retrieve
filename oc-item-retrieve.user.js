@@ -3,7 +3,7 @@
 // @namespace    https://github.com/mnuck/torn-oc-item-retrieve
 // @updateURL    https://github.com/mnuck/torn-oc-item-retrieve/raw/refs/heads/main/oc-item-retrieve.user.js
 // @downloadURL  https://github.com/mnuck/torn-oc-item-retrieve/raw/refs/heads/main/oc-item-retrieve.user.js
-// @version      1.7.4
+// @version      1.7.5
 // @description  Highlights Retrieve links for OC items safe to retrieve from the faction armory, and Loan buttons for items needed by faction members
 // @author       mnuck
 // @license      MIT; https://opensource.org/licenses/MIT
@@ -56,6 +56,14 @@
     [1509, "Angle Grinder"],
     [1096, "Cell Phone"],
     [1313, "Cassock"],
+    [421,  "Large Suitcase"],
+  ]);
+
+  // OC items that are routinely loaned out for non-OC purposes (e.g. travel
+  // capacity). Loan highlighting and missing-item cues still apply when an OC
+  // slot needs one, but loaned copies are never flagged for Retrieve.
+  const NO_RETRIEVE_ITEMS = new Set([
+    421, // Large Suitcase (used in Cleared for Takeoff, but mostly loaned for travel)
   ]);
 
   // OC items that do NOT live in the Utilities tab. Maps item ID -> armory
@@ -481,6 +489,11 @@
   // needs the item for an active OC. Increments stats.checked always;
   // increments stats.highlighted the first time the link is flagged.
   function processLoanedRow(row, itemId, userId, activeNeeds, stats) {
+    if (NO_RETRIEVE_ITEMS.has(itemId)) {
+      dbg(`itemId=${itemId} (${OC_ITEMS.get(itemId)}) loaned to userId=${userId} — excluded from retrieve highlighting`);
+      return;
+    }
+
     stats.checked++;
 
     const userNeeds       = activeNeeds.get(userId);
