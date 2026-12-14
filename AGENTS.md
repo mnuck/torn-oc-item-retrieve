@@ -10,6 +10,7 @@ Single-file Tampermonkey userscript. No build step, no dependencies.
 
 - **OC_ITEMS**: Hard-coded `Map<itemId, name>` of items used in organized crimes, also extended dynamically at runtime from scraped planning crimes data.
 - **OC_ITEM_OFFTAB** & **SUBTAB_LABELS**: Maps OC items that do not live in the Utilities tab (e.g. `201` PCP → `drugs`, `643` Construction Helmet → `armour`) so the missing-items panel cues the user to the right armory sub-tab instead of linking the Item Market.
+- **NO_RETRIEVE_ITEMS**: `Set<itemId>` of OC items routinely loaned for non-OC purposes (e.g. `421` Large Suitcase for travel). Loan highlighting and missing-item cues still work, but `processLoanedRow()` never flags loaned copies for Retrieve.
 - **activeNeeds**: `Map<userId, Set<itemId>>` of all assigned OC slots in active crimes. Used to decide whether a loaned item is still needed or safe to retrieve.
 - **itemNeedsMap**: `Map<itemId, Array<{id, name}>>` of assigned slots where `requirement.doesExist === false`. Used to highlight available **Loan**/**Give** buttons, autofill member names, and populate the missing-items panel (`#oc-missing-items-panel`).
 - **persistNeeds()**: Re-saves `_activeNeeds` and `_itemNeedsMap` to cache immediately when a Loan or Give button is clicked so already-satisfied needs don't re-glow on other available stacks after a reload.
